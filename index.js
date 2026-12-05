@@ -75,7 +75,7 @@ client.on("messageCreate", async (message) => {
     salvarNoHistorico(channelId, "user", pergunta);
 
     const resposta = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "openai/gpt-oss-120b",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         ...pegarHistorico(channelId),
